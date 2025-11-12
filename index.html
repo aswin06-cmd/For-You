@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>For Nimmi — With all my love, Aswin</title>
+<style>
+  :root{ --bg1:#230a3a; --bg2:#5a1772; --accent:#ff6fb5; --soft:#ffd9ec22; --text:#f7eef9; }
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  body{ background: radial-gradient(900px 400px at 10% 8%, rgba(255,111,181,0.06), transparent 8%), linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 60%); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overflow-x:hidden; }
+  .wrap{max-width:720px;margin:18px auto;padding:18px;box-sizing:border-box;}
+  .card{border-radius:16px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));box-shadow:0 18px 60px rgba(8,6,18,0.6);border:1px solid rgba(255,255,255,0.03);}
+  .headline{font-size:28px;text-align:center;font-weight:800;line-height:1.02;margin:6px 0;background:linear-gradient(90deg,#ff9ad0,#ffd6f4);-webkit-background-clip:text;color:transparent;}
+  .lead{font-size:15px;text-align:center;color:rgba(255,255,255,0.9);margin:8px 6px 14px;}
+  .images{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+  .img-frame{border-radius:12px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);}
+  .img-frame img{width:100%;height:320px;object-fit:cover;display:block;transform-origin:center center;transition:transform 12s ease,filter .6s;}
+  .img-frame.touch-zoom img{transform:scale(1.03);}
+  .img-caption{position:absolute;left:12px;bottom:12px;background:linear-gradient(90deg,rgba(0,0,0,0.25),rgba(0,0,0,0.08));padding:6px 8px;border-radius:10px;font-size:13px;color:#fff;backdrop-filter: blur(4px);}
+  .timeline{margin-top:14px;display:flex;flex-direction:column;gap:8px;padding:8px;}
+  .t-item{display:flex;gap:12px;align-items:flex-start;}
+  .t-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 6px 26px rgba(255,111,181,0.12);margin-top:6px;}
+  .t-text{font-size:14px;color:rgba(255,255,255,0.94);line-height:1.28;}
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+  .btn{padding:12px 16px;border-radius:12px;border:none;font-weight:700;background:linear-gradient(90deg,var(--accent),#ff8ab0);color:#fff;box-shadow:0 10px 30px rgba(90,23,114,0.16);font-size:15px;}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text);}
+  .final{margin-top:16px;text-align:center;font-size:16px;color:rgba(255,255,255,0.96);display:none;}
+  #bgParticles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  #mainLayer{position:relative;z-index:2;}
+  #confettiCanvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:40;}
+  @media(min-width:720px){ .wrap{margin:28px auto;padding:28px;} .headline{font-size:40px;} .img-frame img{height:360px;} }
+</style>
+</head>
+<body>
+<div id="bgParticles" aria-hidden="true"></div>
+
+<iframe id="ytplayer" style="display:none"
+  src="https://www.youtube.com/embed/H1frBzuWqqM?enablejsapi=1&start=120&controls=0&rel=0&iv_load_policy=3&modestbranding=1&loop=1&playlist=H1frBzuWqqM"
+  frameborder="0" allow="autoplay; encrypted-media"></iframe>
+
+<div id="mainLayer" class="wrap">
+  <div class="card">
+    <div style="text-align:center;margin-bottom:8px;"><small style="opacity:.85">With all my love, Aswin 💌</small></div>
+    <h1 class="headline">Will you marry me?</h1>
+    <p class="lead"><span id="typewriter"></span></p>
+
+    <div class="images" id="images">
+      <div class="img-frame"><img id="img1" src="https://i.ibb.co/rG73CHVg.jpg" alt="our photo 1"><div class="img-caption">Our memory 1</div></div>
+      <div class="img-frame"><img id="img2" src="https://i.ibb.co/FqkmM5DW.jpg" alt="our photo 2"><div class="img-caption">Our memory 2</div></div>
+      <div class="img-frame"><img id="img3" src="https://i.ibb.co/BhPBT5H.jpg" alt="our photo 3"><div class="img-caption">Our memory 3</div></div>
+    </div>
+
+    <div class="timeline" aria-label="Love story timeline">
+      <div class="t-item"><div class="t-dot"></div><div class="t-text"><strong>First text on Instagram</strong> — 5th Sept 2025</div></div>
+      <div class="t-item"><div class="t-dot"></div><div class="t-text"><strong>Met in person</strong> — 6th Oct 2025</div></div>
+      <div class="t-item"><div class="t-dot"></div><div class="t-text"><strong>Five days together</strong> — 6–11 Oct 2025</div></div>
+      <div class="t-item"><div class="t-dot"></div><div class="t-text"><strong>Back to long-distance</strong> — Since 11th Oct 2025</div></div>
+      <div class="t-item"><div class="t-dot"></div><div class="t-text">Waiting for the next time our hearts meet again 💌</div></div>
+    </div>
+
+    <div class="controls">
+      <button id="yesBtn" class="btn">Yes 💍</button>
+      <button id="notBtn" class="btn ghost">Not yet 😅</button>
+      <button id="playBtn" class="btn ghost">Play ambiance</button>
+      <button id="replayBtn" class="btn ghost" style="display:none">Replay Moment</button>
+    </div>
+
+    <div class="final" id="finalMsg">
+      <div style="font-weight:700;font-size:18px;">Nimmi, my heart belongs to you 💖</div>
+      <div style="margin-top:6px;font-style:italic;">Tum meri zindagi ki sabse khoobsurat baat ho 💞</div>
+      <div style="margin-top:10px;font-weight:600;">With all my love, Aswin 💌</div>
+    </div>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+const message = "Nimmi, From the moment we met, every ordinary day started to feel like magic.";
+(function typeWrite(txt, elId, speed=35){
+  const el = document.getElementById(elId);
+  let i = 0;
+  function step(){ el.textContent = txt.slice(0,i); i++; if(i<=txt.length) setTimeout(step, speed); }
+  step();
+})(message, 'typewriter', 35);
+
+const bg = document.getElementById('bgParticles');
+function makeSprite(kind){
+  const el = document.createElement('div');
+  el.style.position='absolute'; el.style.pointerEvents='none';
+  const size = 18 + Math.random()*26; el.style.width=size+'px'; el.style.height=size+'px';
+  el.style.left = (Math.random()*120 - 10) + '%'; el.style.top = (Math.random()*120 - 10) + '%';
+  el.style.opacity = 0.95; el.style.transform='translate(-50%,-50%)'; el.style.borderRadius='50%';
+  if(kind==='butterfly'){ el.style.background='radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95) 0%, rgba(255,170,220,0.95) 20%, rgba(255,110,180,0.85) 60%)'; el.style.filter='drop-shadow(0 6px 14px rgba(0,0,0,0.25))'; }
+  else{ el.style.background='linear-gradient(180deg, rgba(255,111,181,0.95), rgba(255,220,240,0.7))'; el.style.boxShadow='0 8px 26px rgba(255,110,180,0.12)'; }
+  bg.appendChild(el); animateSprite(el, kind);
+}
+function animateSprite(el, kind){
+  const dur=9000+Math.random()*16000; const dx=(Math.random()*60-30); const dy=(Math.random()*80-40); const rot=(Math.random()*360-180);
+  el.animate([{ transform:`translate(-50%,-50%) translate3d(0,0,0) rotate(0deg)`, opacity:0.95 },{ transform:`translate(-50%,-50%) translate3d(${dx}px,${dy}px,0) rotate(${rot}deg)`, opacity:0.55 },{ transform:`translate(-50%,-50%) translate3d(0,0,0) rotate(0deg)`, opacity:0.95 }], { duration:dur, iterations:Infinity, direction:'alternate', easing:'ease-in-out' });
+}
+for(let i=0;i<10;i++) makeSprite('butterfly'); for(let i=0;i<16;i++) makeSprite('heart');
+setInterval(()=>{ if(Math.random()>0.45) makeSprite('butterfly'); if(Math.random()>0.25) makeSprite('heart'); }, 3500);
+
+let YTready=false, player=null, playing=false;
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('ytplayer',{ events:{ onReady:(e)=>{ YTready=true; try{ e.target.mute(); e.target.playVideo(); playing=true; }catch(e){} }, onStateChange:(ev)=>{ if(ev.data===YT.PlayerState.ENDED){ try{ player.seekTo(120); player.playVideo(); }catch(e){} } } } });
+}
+(function(){ const tag=document.createElement('script'); tag.src="https://www.youtube.com/iframe_api"; document.body.appendChild(tag); window.onYouTubeIframeAPIReady=onYouTubeIframeAPIReady; })();
+const playBtn=document.getElementById('playBtn');
+playBtn.addEventListener('click', ()=>{ if(!YTready||!player){ alert('Loading music — try again in a moment.'); return; } if(!playing){ try{ player.seekTo(120); player.playVideo(); player.unMute(); playing=true; playBtn.textContent='Pause ambiance'; }catch(e){} } else { try{ player.pauseVideo(); playing=false; playBtn.textContent='Play ambiance'; }catch(e){} } });
+document.addEventListener('click', function once(){ if(YTready && player && !playing){ try{ player.seekTo(120); player.playVideo(); player.unMute(); playing=true; playBtn.textContent='Pause ambiance'; }catch(e){} } document.removeEventListener('click', once); });
+
+const confCanvas = document.getElementById('confettiCanvas'); const ctx = confCanvas.getContext('2d');
+function resize(){ confCanvas.width = innerWidth; confCanvas.height = innerHeight; } resize(); window.addEventListener('resize', resize);
+function burstConfetti(){ const w=confCanvas.width, h=confCanvas.height; const pieces=Array.from({length:160}).map(()=>({ x:Math.random()*w, y:-20, vx:-4+Math.random()*8, vy:2+Math.random()*6, s:6+Math.random()*10, r:Math.random()*360, vr:-0.1+Math.random()*0.2, color:`hsl(${320+Math.random()*40},80%,60%)` })); let t=0; function f(){ t++; ctx.clearRect(0,0,w,h); for(const p of pieces){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.r+=p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.color; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s); ctx.restore(); } if(t<300) requestAnimationFrame(f); else ctx.clearRect(0,0,w,h); } f(); }
+
+const yesBtn=document.getElementById('yesBtn'), notBtn=document.getElementById('notBtn'), replayBtn=document.getElementById('replayBtn'), finalMsg=document.getElementById('finalMsg');
+yesBtn.addEventListener('click', ()=>{ finalMsg.style.display='block'; replayBtn.style.display='inline-block'; burstConfetti(); for(let i=0;i<22;i++){ setTimeout(()=> spawnFloatingHeart(), i*120); } if(player){ try{ player.unMute(); player.playVideo(); playing=true; playBtn.textContent='Pause ambiance'; }catch(e){} } });
+notBtn.addEventListener('click', ()=>{ alert("That's okay. I'll keep loving you today, tomorrow, and every day after. ❤️"); });
+replayBtn.addEventListener('click', ()=>{ burstConfetti(); for(let i=0;i<18;i++){ setTimeout(()=> spawnFloatingHeart(), i*140); } if(player){ try{ player.seekTo(120); player.playVideo(); player.unMute(); playing=true; playBtn.textContent='Pause ambiance'; }catch(e){} } });
+function spawnFloatingHeart(){ const el=document.createElement('div'); el.style.position='fixed'; el.style.left=(50+(Math.random()*40-20))+'%'; el.style.bottom=(12+Math.random()*10)+'%'; el.style.width=(12+Math.random()*28)+'px'; el.style.height=el.style.width; el.style.borderRadius='50%'; el.style.background='linear-gradient(180deg, rgba(255,111,181,0.98), rgba(255,220,240,0.84))'; el.style.boxShadow='0 12px 40px rgba(255,111,181,0.12)'; el.style.zIndex=30; document.body.appendChild(el); el.animate([{ transform:'translateY(0) scale(0.8)', opacity:0.95 },{ transform:'translateY(-220px) scale(1.05)', opacity:0.6 },{ transform:'translateY(-300px) scale(0.9)', opacity:0 }], { duration:2600+Math.random()*800, easing:'cubic-bezier(.2,.8,.2,1)' }); setTimeout(()=> el.remove(), 3600); }
+</script>
+</body>
+</html>
